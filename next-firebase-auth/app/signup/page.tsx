@@ -16,7 +16,7 @@ const SignUp = () => {
     loading: false,
   });
 
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch: AppDispatch = useDispatch();
 
   const clearAllStates = () => {
     setFormStates({

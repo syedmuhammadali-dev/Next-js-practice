@@ -4,7 +4,6 @@
 library. Here's a breakdown of what each part is doing: */
 
 import { createSlice } from "@reduxjs/toolkit";
-
 const initialState = {
   isAuthenticated: null,
 };
@@ -17,8 +16,12 @@ const authSlice = createSlice({
       console.log("User in redux: ", action.payload);
       state.isAuthenticated = action.payload;
     },
+
+    LOG_OUT_USER: (state) => {
+      state.isAuthenticated = null;
+    },
   },
 });
 
+export const { LOGIN_USER, LOG_OUT_USER } = authSlice.actions;
 export default authSlice.reducer;
-export const { LOGIN_USER } = authSlice.actions;

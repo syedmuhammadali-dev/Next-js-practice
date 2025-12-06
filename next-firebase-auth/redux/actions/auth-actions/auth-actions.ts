@@ -1,38 +1,30 @@
 // Auth action functions are defined here...!
 
-/**
- * The above TypeScript code defines functions for signing up and logging in users using Firebase
- * authentication and saving user data to Firestore.
- * @param {UserData} userData - The `userData` parameter in the `signupUser` and `logInUser` functions
- * is an object that contains the following properties:
- * @returns The code snippet is exporting two functions: `signupUser` and `logInUser`. Both functions
- * are returning an async function that handles user authentication operations using Firebase Auth and
- * Firestore.
- */
-
 import { collection, addDoc } from "firebase/firestore";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  signOut,
 } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
-
-interface UserData {
-  name?: string;
-  email: string;
-  password: string;
-}
+import {
+  LOGIN_USER,
+  LOG_OUT_USER,
+} from "@/redux/reducers/auth-reducer/auth-reducer";
+import { setCookie, deleteCookie } from "cookies-next";
+import { AppDispatch } from "@/redux/store";
+import { UserFormData } from "@/app/types/user";
 
 // Note: Sign up user...!
-const signUpUser = (userData: UserData) => {
+const signUpUser = (userData: UserFormData) => {
   return async () => {
     console.log("User: ", userData);
 
     try {
       const createUser = await createUserWithEmailAndPassword(
         auth,
-        userData.email,
-        userData.password
+        userData?.email,
+        userData?.password
       );
       console.log(createUser);
 
@@ -43,49 +35,75 @@ const signUpUser = (userData: UserData) => {
 
       if (createUser) {
         // Note: Saving data in DB...!
-        const firebaseDocRfef = await addDoc(
+        const firebaseDocRef = await addDoc(
           collection(db, "Users"),
           saveUserData
         );
-        console.log("Save data in DB: ", firebaseDocRfef);
+        console.log("Saved data in DB: ", firebaseDocRef);
       }
     } catch (error: unknown) {
       if (error instanceof Error) {
-        //instanceof check karta hai error sahi javascript error object hai ya nhi
-        console.log(
-          "Something went wrong while creating user: ",
-          error.message
-        );
+        console.log("Something went wrong while login user: ", error.message);
       } else {
-        console.log("An unexpected error occurred during signup: ", error);
+        console.log("Some thing wrong", error);
       }
     }
   };
 };
 
 // Note: Log in user...!
-const logInUser = (userdata: UserData) => {
-  return async () => {
-    console.log("User: ", userdata);
+const logInUser = (userData: UserFormData) => {
+  return async (dispatch: AppDispatch) => {
+    console.log("User: ", userData);
 
     try {
       const res = await signInWithEmailAndPassword(
         auth,
-        userdata.email,
-        userdata.password
+        userData?.email,
+        userData?.password
       );
       console.log("Login response: ", res);
+
+      const saveUser = {
+        email: res?.user?.email,
+        uid: res?.user?.uid,
+      };
+
+      const userToken = await res?.user?.getIdToken();
+      if (userToken) {
+        // Saving token...!
+        setCookie("token", userToken);
+
+        // Saving auth user in redux...!
+        dispatch(LOGIN_USER(saveUser));
+
+        window.location.reload();
+      }
     } catch (error: unknown) {
       if (error instanceof Error) {
-        console.log(
-          "Something went wrong while logging in user: ",
-          error.message
-        );
+        console.log("Something went wrong while login user: ", error.message);
       } else {
-        console.log("An unexpected error occurred during login: ", error);
+        console.log("Some thing wrong", error);
       }
     }
   };
 };
 
-export { signUpUser, logInUser };
+// Note: Log out user...!
+const logOutUser = () => {
+  return async (dispatch: AppDispatch) => {
+    // Removing user auth from FB authentication...!
+    await signOut(auth);
+
+    // Removing user from redux...!
+    dispatch(LOG_OUT_USER());
+
+    // Removing user cookies...!
+    deleteCookie("token");
+
+    alert("You have logged out successfully");
+    window.location.reload();
+  };
+};
+
+export { signUpUser, logInUser, logOutUser };
