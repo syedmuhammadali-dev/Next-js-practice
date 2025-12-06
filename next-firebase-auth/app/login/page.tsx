@@ -4,8 +4,8 @@
 
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
-import { AppDispatch } from "../redux/store";
-import { logInUser } from "../redux/actions/auth-actions/auth-actions";
+import { AppDispatch } from "@/redux/store";
+import { logInUser } from "@/redux/actions/auth-actions/auth-actions";
 
 const LogIn = () => {
   const [formStates, setFormStates] = useState({

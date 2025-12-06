@@ -3,10 +3,10 @@
 "use client";
 
 import { useState } from "react";
-import { auth } from "@/lib/firebase";
-import { useDispatch, UseDispatch } from "react-redux";
-import { AppDispatch } from "../redux/store";
-import { signUpUser } from "../redux/actions/auth-actions/auth-actions";
+
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/redux/store";
+import { signUpUser } from "@/redux/actions/auth-actions/auth-actions";
 
 const SignUp = () => {
   const [formStates, setFormStates] = useState({
@@ -56,7 +56,9 @@ const SignUp = () => {
           id="username"
         />
       </label>
+
       <br />
+
       <label htmlFor="email">
         Email :
         <input
@@ -69,7 +71,9 @@ const SignUp = () => {
           id="email"
         />
       </label>
+
       <br />
+
       <label htmlFor="password">
         Password :
         <input
@@ -82,7 +86,9 @@ const SignUp = () => {
           id="password"
         />
       </label>
+
       <br />
+
       <button onClick={signUpHandler}> Sign Up </button>
     </div>
   );

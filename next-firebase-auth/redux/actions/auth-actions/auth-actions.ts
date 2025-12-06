@@ -49,8 +49,16 @@ const signUpUser = (userData: UserData) => {
         );
         console.log("Save data in DB: ", firebaseDocRfef);
       }
-    } catch (error: any) {
-      console.log("Something went wrong while creating user: ", error.message);
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        //instanceof check karta hai error sahi javascript error object hai ya nhi
+        console.log(
+          "Something went wrong while creating user: ",
+          error.message
+        );
+      } else {
+        console.log("An unexpected error occurred during signup: ", error);
+      }
     }
   };
 };
@@ -67,8 +75,15 @@ const logInUser = (userdata: UserData) => {
         userdata.password
       );
       console.log("Login response: ", res);
-    } catch (error: any) {
-      console.log("Something went wrong while login user: ", error.message);
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        console.log(
+          "Something went wrong while logging in user: ",
+          error.message
+        );
+      } else {
+        console.log("An unexpected error occurred during login: ", error);
+      }
     }
   };
 };

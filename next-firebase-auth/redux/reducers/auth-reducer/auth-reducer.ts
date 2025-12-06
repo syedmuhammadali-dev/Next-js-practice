@@ -14,7 +14,8 @@ const authSlice = createSlice({
   initialState: initialState,
   reducers: {
     LOGIN_USER: (state, action) => {
-      console.log("Auth reducer is hitting!");
+      console.log("User in redux: ", action.payload);
+      state.isAuthenticated = action.payload;
     },
   },
 });
