@@ -5,16 +5,8 @@ export interface User {
   docId?: string;
 }
 
-export interface UserFormData {
+export interface UserData {
   name?: string;
   email: string;
   password: string;
-}
-
-export interface UserState {
-  usersList: User[];
-}
-
-export interface AuthState {
-  isAuthenticated: User | null;
 }

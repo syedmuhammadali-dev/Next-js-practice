@@ -1,4 +1,5 @@
 // Auth action functions are defined here...!
+// signup, login, signout, logout...
 
 import { collection, addDoc } from "firebase/firestore";
 import {
@@ -7,19 +8,18 @@ import {
   signOut,
 } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
+import { setCookie, deleteCookie } from "cookies-next";
 import {
   LOGIN_USER,
   LOG_OUT_USER,
 } from "@/redux/reducers/auth-reducer/auth-reducer";
-import { setCookie, deleteCookie } from "cookies-next";
-import { AppDispatch } from "@/redux/store";
-import { UserFormData } from "@/app/types/user";
+import { UserData } from "@/app/types/user";
+import { AppDispatch } from "../../store";
 
 // Note: Sign up user...!
-const signUpUser = (userData: UserFormData) => {
+const signUpUser = (userData: UserData) => {
   return async () => {
-    console.log("User: ", userData);
-
+    console.log("User", userData);
     try {
       const createUser = await createUserWithEmailAndPassword(
         auth,
@@ -28,6 +28,7 @@ const signUpUser = (userData: UserFormData) => {
       );
       console.log(createUser);
 
+      //   save user object in redux
       const saveUserData = {
         ...userData,
         uid: createUser?.user?.uid,
@@ -41,20 +42,16 @@ const signUpUser = (userData: UserFormData) => {
         );
         console.log("Saved data in DB: ", firebaseDocRef);
       }
-    } catch (error: unknown) {
-      if (error instanceof Error) {
-        console.log("Something went wrong while login user: ", error.message);
-      } else {
-        console.log("Some thing wrong", error);
-      }
+    } catch (error) {
+      console.log("Something wnet wrong while creating user: ", error);
     }
   };
 };
 
 // Note: Log in user...!
-const logInUser = (userData: UserFormData) => {
+const logInUser = (userData: UserData) => {
   return async (dispatch: AppDispatch) => {
-    console.log("User: ", userData);
+    console.log("User", userData);
 
     try {
       const res = await signInWithEmailAndPassword(
@@ -62,8 +59,9 @@ const logInUser = (userData: UserFormData) => {
         userData?.email,
         userData?.password
       );
-      console.log("Login response: ", res);
+      console.log("login response", res);
 
+      //   save user object for redux
       const saveUser = {
         email: res?.user?.email,
         uid: res?.user?.uid,
@@ -71,7 +69,7 @@ const logInUser = (userData: UserFormData) => {
 
       const userToken = await res?.user?.getIdToken();
       if (userToken) {
-        // Saving token...!
+        // saving token in cookie
         setCookie("token", userToken);
 
         // Saving auth user in redux...!
@@ -79,12 +77,8 @@ const logInUser = (userData: UserFormData) => {
 
         window.location.reload();
       }
-    } catch (error: unknown) {
-      if (error instanceof Error) {
-        console.log("Something went wrong while login user: ", error.message);
-      } else {
-        console.log("Some thing wrong", error);
-      }
+    } catch (error) {
+      console.log("Something went wrong while login user: ", error);
     }
   };
 };
@@ -92,7 +86,7 @@ const logInUser = (userData: UserFormData) => {
 // Note: Log out user...!
 const logOutUser = () => {
   return async (dispatch: AppDispatch) => {
-    // Removing user auth from FB authentication...!
+    // Removing user auth from firebase authentication...!
     await signOut(auth);
 
     // Removing user from redux...!
@@ -102,6 +96,7 @@ const logOutUser = () => {
     deleteCookie("token");
 
     alert("You have logged out successfully");
+
     window.location.reload();
   };
 };

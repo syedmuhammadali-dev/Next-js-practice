@@ -1,4 +1,3 @@
-// main layout file...!
 "use client";
 
 import { Provider } from "react-redux";
@@ -7,7 +6,6 @@ import { useEffect } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { setCookie } from "cookies-next";
-import "./globals.css";
 
 const RootLayout = ({
   children,
@@ -16,16 +14,14 @@ const RootLayout = ({
 }>) => {
   const fetchAuthUser = () => {
     onAuthStateChanged(auth, async (user) => {
-      console.log("User: ", user);
-      console.log(user?.uid);
-
-      const fbToken = await user?.getIdToken();
-      console.log("Token: ", fbToken);
-
-      if (user && fbToken) {
-        // Saving token...!
-        setCookie("token", fbToken);
-      }
+      // console.log('Auth User Status: ', user);
+      // console.log(user?.uid)
+      // const fbToken = await user?.getIdToken();
+      // console.log('Token: ', fbToken);
+      // if (user && fbToken) {
+      //   // Saving token...!
+      //   setCookie('token', fbToken);
+      // }
     });
   };
 

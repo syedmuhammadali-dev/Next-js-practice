@@ -1,8 +1,9 @@
-// User reducer slices are defined here...!
+// user reducer slices are defined here...!
 
 import { createSlice } from "@reduxjs/toolkit";
+
 const initialState = {
-  usersList: [],
+  userList: [],
 };
 
 const userSlice = createSlice({
@@ -10,11 +11,11 @@ const userSlice = createSlice({
   initialState: initialState,
   reducers: {
     FETCH_ALL_USERS: (state, action) => {
-      //   console.log("Users in redux: ", action.payload);
-      state.usersList = action.payload;
+      console.log(action.payload);
+      state.userList = action.payload;
     },
   },
 });
 
-export const { FETCH_ALL_USERS } = userSlice.actions;
 export default userSlice.reducer;
+export const { FETCH_ALL_USERS } = userSlice.actions;

@@ -33,7 +33,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# Ignore firebase config file as it contains sensitive keys
+#firebase configuration key
 /lib/firebaseConfig.ts
 
 # vercel
@@ -42,3 +42,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+

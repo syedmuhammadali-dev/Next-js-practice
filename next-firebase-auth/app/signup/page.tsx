@@ -1,12 +1,12 @@
-// sign up page
+// Sign Up...!
 
 "use client";
 
-import { useState } from "react";
-
+import React, { useState } from "react";
+import { auth } from "@/lib/firebase";
 import { useDispatch } from "react-redux";
+import { signUpUser } from "@/redux/actions/auth-action/auth-action";
 import { AppDispatch } from "@/redux/store";
-import { signUpUser } from "@/redux/actions/auth-actions/auth-actions";
 
 const SignUp = () => {
   const [formStates, setFormStates] = useState({
@@ -16,7 +16,7 @@ const SignUp = () => {
     loading: false,
   });
 
-  const dispatch: AppDispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const clearAllStates = () => {
     setFormStates({
@@ -56,9 +56,7 @@ const SignUp = () => {
           id="username"
         />
       </label>
-
       <br />
-
       <label htmlFor="email">
         Email :
         <input
@@ -71,9 +69,7 @@ const SignUp = () => {
           id="email"
         />
       </label>
-
       <br />
-
       <label htmlFor="password">
         Password :
         <input
@@ -86,9 +82,7 @@ const SignUp = () => {
           id="password"
         />
       </label>
-
       <br />
-
       <button onClick={signUpHandler}> Sign Up </button>
     </div>
   );
