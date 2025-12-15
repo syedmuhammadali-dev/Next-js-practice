@@ -9,7 +9,7 @@
 // (Only run on Next JS Server)
 
 import { NextResponse, NextRequest } from "next/server";
-import { publicRoutes, privateRoutes } from "./app/utils/routes";
+import { publicRoutes } from "./app/utils/routes";
 
 function middleware(req: NextRequest) {
   const token = req?.cookies?.get("token")?.value || null;

@@ -3,7 +3,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { auth } from "@/lib/firebase";
 import { useDispatch } from "react-redux";
 import { signUpUser } from "@/redux/actions/auth-action/auth-action";
 import { AppDispatch } from "@/redux/store";

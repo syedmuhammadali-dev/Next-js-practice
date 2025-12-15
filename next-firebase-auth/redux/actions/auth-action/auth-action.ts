@@ -61,7 +61,7 @@ const logInUser = (userData: UserData) => {
       );
       console.log("login response", res);
 
-      //   save user object for redux
+      //   save user object in redux
       const saveUser = {
         email: res?.user?.email,
         uid: res?.user?.uid,

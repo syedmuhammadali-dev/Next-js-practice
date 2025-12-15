@@ -30,10 +30,7 @@ const fetchAllUsers = () => {
 
     // console.log(targetUsers);
     if (targetUsers) {
-      dispatch({
-        type: FETCH_ALL_USERS,
-        payload: targetUsers,
-      });
+      dispatch(FETCH_ALL_USERS(targetUsers));
     }
   };
 };
